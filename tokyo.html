@@ -303,19 +303,15 @@
       margin-top: 2px;
     }
 
-    /* Sehr kleiner, durchsichtiger Hinweis: mit KI erstellt */
+    /* KI-Hinweis nur im Quellen-Bereich: klein, dezent */
     .ki-hinweis {
-      position: fixed;
-      bottom: 10px;
-      right: 12px;
-      z-index: 20;
-      margin: 0;
+      display: block;
+      margin: 22px 0 0;
       padding: 0;
-      font-size: 0.62rem;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.28);
-      pointer-events: none;
-      user-select: none;
+      text-align: right;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: rgba(220, 210, 240, 0.45);
       font-weight: 500;
     }
 
@@ -601,15 +597,13 @@
           <span class="src-note">Filmbeitrag in der Präsentation (ca. 8–9 Min., auf Deutsch)</span>
         </li>
       </ol>
+      <p class="ki-hinweis">Mit Hilfe von KI erstellt</p>
     </section>
 
   </main>
 
   <footer>東京 · TOKYO — Eine Entdeckungsreise durch Japans Hauptstadt</footer>
-  <p class="ki-hinweis">Mit Hilfe von KI erstellt</p>
-
-
-  <!-- Versteckt, bis script die Klasse open setzt. role="dialog" kennzeichnet das Overlay für Screenreader. -->
+<!-- Versteckt, bis script die Klasse open setzt. role="dialog" kennzeichnet das Overlay für Screenreader. -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht">
     <button class="close" id="close" aria-label="Schließen">×</button>
     <img id="lightbox-img" alt="">
