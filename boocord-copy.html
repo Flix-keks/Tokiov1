@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boocord Studios – Kopie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <style>
+    :root{--primary:#3c9dff;--dark:#0a0a0a;--dark-light:#1a1a1a;--text:#fff;--text-muted:#b0b0b0;--shadow:rgba(60,157,255,.3);--gradient:linear-gradient(135deg,#3c9dff,#00d4ff)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--dark);color:var(--text);line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}ul{list-style:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+    .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#141414,#0a0a0a)}
+    .gridbg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(60,157,255,.04) 1px,transparent 1px),linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px);background-size:48px 48px;animation:gm 22s linear infinite}
+    @keyframes gm{to{transform:translateY(48px)}}
+    .navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(60,157,255,.12)}
+    .nav-content{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem}
+    .logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2ee66b,#1db954);display:grid;place-items:center;font-family:Kanit,sans-serif;font-weight:700;color:#0a0a0a;box-shadow:0 0 18px rgba(46,230,107,.35)}
+    .highlight{color:var(--primary)}
+    .nav-links{display:flex;align-items:center;gap:.35rem}
+    .nav-links a{padding:.45rem .9rem;border-radius:999px;color:var(--text-muted);font-weight:500;font-size:.95rem}
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .btn-nav{background:var(--gradient)!important;color:#0a0a0a!important;font-weight:700!important;padding:.5rem 1.2rem!important;box-shadow:0 6px 20px var(--shadow)}
+    .lang{display:flex;gap:.25rem;margin-left:.5rem;background:rgba(255,255,255,.05);border-radius:999px;padding:.2rem}
+    .lang span{padding:.25rem .55rem;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--text-muted)}
+    .lang .active{background:var(--primary);color:#0a0a0a}
+    .menu-btn{display:none;background:0;border:0;color:#fff;cursor:pointer}
+    .hero{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:4rem 0 5rem}
+    .hero-title{font-family:Kanit,sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;margin-bottom:1.25rem;text-shadow:0 0 40px rgba(60,157,255,.35)}
+    .hero-sub{color:var(--text-muted);max-width:640px;margin:0 auto 2rem;font-size:1.05rem}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:2.5rem}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.35rem;border-radius:999px;font-weight:600;transition:.25s;border:2px solid transparent}
+    .btn-primary{background:var(--gradient);color:#0a0a0a;box-shadow:0 8px 28px var(--shadow)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-secondary{background:0;border-color:var(--primary);color:var(--primary)}
+    .btn-secondary:hover{background:var(--primary);color:#0a0a0a;transform:translateY(-2px)}
+    .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem}
+    .stat{display:flex;align-items:center;gap:.75rem;text-align:left}
+    .stat .material-icons{font-size:2.2rem;color:var(--primary);filter:drop-shadow(0 0 10px var(--shadow))}
+    .stat-n{font-family:Kanit,sans-serif;font-weight:700;color:var(--primary);font-size:1.15rem}
+    .stat-l{font-size:.85rem;color:var(--text-muted)}
+    .scroll{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:var(--primary);animation:b 2s ease-in-out infinite}
+    @keyframes b{50%{transform:translateX(-50%) translateY(8px)}}
+    section{padding:5rem 0}
+    .sh{text-align:center;margin-bottom:3rem}
+    .sh .material-icons{font-size:2.4rem;color:var(--primary);display:block;margin-bottom:.75rem}
+    .sh h2{font-family:Kanit,sans-serif;font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.5rem}
+    .sh p{color:var(--text-muted)}
+    .steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1rem;align-items:stretch}
+    .card{background:var(--dark-light);border:1px solid rgba(60,157,255,.12);border-radius:18px;padding:1.75rem 1.4rem;text-align:center;transition:.3s;position:relative}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,157,255,.18);border-color:rgba(60,157,255,.35)}
+    .num{position:absolute;top:.9rem;right:1rem;font-family:Kanit,sans-serif;font-weight:700;color:rgba(60,157,255,.35)}
+    .card .material-icons{font-size:2.4rem;color:var(--primary);margin-bottom:.75rem}
+    .card h3{font-family:Kanit,sans-serif;margin-bottom:.5rem}
+    .card p{color:var(--text-muted);font-size:.95rem}
+    .arrow{display:flex;align-items:center;color:var(--primary);opacity:.7}
+    .badge{display:inline-block;background:var(--primary);color:#0a0a0a;padding:.4rem 1.1rem;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:1.5rem;box-shadow:0 4px 16px var(--shadow)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+    .pc{background:var(--dark-light);border:1px solid rgba(60,157,255,.12);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;transition:.3s}
+    .pc:hover{transform:translateY(-5px);border-color:rgba(60,157,255,.4);box-shadow:0 16px 36px rgba(60,157,255,.15)}
+    .pi{width:48px;height:48px;border-radius:12px;background:rgba(60,157,255,.12);display:grid;place-items:center;color:var(--primary)}
+    .pc h3{font-family:Kanit,sans-serif;font-size:1.15rem}
+    .pc>p{color:var(--text-muted);font-size:.9rem}
+    .fl{display:flex;flex-direction:column;gap:.45rem;flex:1}
+    .fl li{display:flex;align-items:flex-start;gap:.4rem;font-size:.88rem;color:var(--text-muted)}
+    .fl .material-icons{font-size:1rem;color:var(--primary);margin-top:.1rem}
+    .support{text-align:center;margin-bottom:2rem}
+    .discord{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:linear-gradient(135deg,#5865F2,#7289da);border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 12px 32px rgba(88,101,242,.3)}
+    .discord-l{display:flex;align-items:center;gap:1rem;text-align:left}
+    .discord-l .material-icons{font-size:2.4rem}
+    .discord h3{font-family:Kanit,sans-serif;font-size:1.15rem}
+    .discord p{font-size:.9rem;opacity:.9}
+    .btn-w{background:#fff;color:#5865F2;font-weight:700;padding:.65rem 1.2rem;border-radius:999px}
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:3rem 0 2rem;color:var(--text-muted);font-size:.9rem}
+    .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+    footer h4{color:#fff;margin-bottom:.75rem;font-size:.95rem}
+    footer a{display:block;padding:.2rem 0;color:var(--text-muted)}
+    footer a:hover{color:var(--primary)}
+    .fb{border-top:1px solid rgba(255,255,255,.05);padding-top:1.25rem;text-align:center;font-size:.8rem}
+    .note{margin-top:.75rem;opacity:.6;font-size:.75rem}
+    @media(max-width:980px){.products{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.arrow{display:none}.fg{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){.nav-links{display:none}.menu-btn{display:block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(10,10,10,.96);padding:1rem}.products{grid-template-columns:1fr}.stats{flex-direction:column;align-items:center;gap:1.25rem}.fg{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="bg"><div class="gridbg"></div></div>
+  <nav class="navbar"><div class="container"><div class="nav-content">
+    <a href="#start" class="logo"><div class="logo-mark">B</div><span>Boo<span class="highlight">cord</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#start">Start</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#info">Server</a></li>
+      <li><a href="#support">Spenden</a></li>
+      <li><a href="#support">Regeln</a></li>
+      <li><a class="btn-nav" href="https://discord.gg/9zSBhGWdv3" target="_blank" rel="noopener">Discord</a></li>
+      <li class="lang"><span class="active">DE</span><span>EN</span></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn"><span class="material-icons">menu</span></button>
+  </div></div></nav>
+
+  <section class="hero" id="start"><div class="container">
+    <h1 class="hero-title">SURVIVAL SEIT 2018<br>OHNE PAY2WIN</h1>
+    <p class="hero-sub">Wir sind ein Minecraft SMP Server, der gebaut ist, um zu bleiben. Von der Community, fuer die Community.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/BoocordStudios/BoocordClient/releases" target="_blank" rel="noopener">Client <span class="material-icons" style="font-size:1.1rem">download</span></a>
+      <a class="btn btn-secondary" href="https://discord.gg/9zSBhGWdv3" target="_blank" rel="noopener">Discord <span class="material-icons" style="font-size:1.1rem">forum</span></a>
+      <a class="btn btn-secondary" href="https://status.boocord.com" target="_blank" rel="noopener">Status <span class="material-icons" style="font-size:1.1rem">open_in_new</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="material-icons">dns</span><div><div class="stat-n">boocord.com</div><div class="stat-l">Java | Server IP</div></div></div>
+      <div class="stat"><span class="material-icons">smartphone</span><div><div class="stat-n">bedrock.boocord.com</div><div class="stat-l">Bedrock | Port 19132</div></div></div>
+      <div class="stat"><span class="material-icons">headset_mic</span><div><div class="stat-n">Voicechat</div><div class="stat-l">Simple Voice Chat Mod</div></div></div>
+    </div>
+  </div>
+  <a href="#info" class="scroll"><span class="material-icons">keyboard_arrow_down</span></a>
+  </section>
+
+  <section id="info"><div class="container">
+    <div class="sh"><span class="material-icons">info</span><h2>SERVER INFORMATIONEN</h2><p>Alles was du brauchst um loszulegen</p></div>
+    <div class="steps">
+      <div class="card"><span class="num">01</span><span class="material-icons">computer</span><h3>Java Edition</h3><p>Version 1.21.11<br><strong>IP: boocord.com</strong></p></div>
+      <div class="arrow"><span class="material-icons">arrow_forward</span></div>
+      <div class="card"><span class="num">02</span><span class="material-icons">smartphone</span><h3>Bedrock Edition</h3><p>Auch mit Bedrock spielbar<br><strong>IP: bedrock.boocord.com</strong><br>Port: <strong>19132</strong></p></div>
+      <div class="arrow"><span class="material-icons">arrow_forward</span></div>
+      <div class="card"><span class="num">03</span><span class="material-icons">rocket_launch</span><h3>Losspielen</h3><p>24/7 online – einfach joinen und loslegen!</p></div>
+    </div>
+  </div></section>
+
+  <section id="features"><div class="container">
+    <div class="sh"><h2>KURZBEFEHLE &amp; FEATURES</h2><span class="badge">GUI SHORTCUTS</span></div>
+    <div class="products">
+      <div class="pc"><div class="pi"><span class="material-icons">sports_esports</span></div><h3>Kurzbefehle</h3><p>Menue oeffnen: Druecke <strong>F</strong></p><ul class="fl">
+        <li><span class="material-icons">check_circle</span> Claims verwalten</li>
+        <li><span class="material-icons">check_circle</span> Homes verwenden</li>
+        <li><span class="material-icons">check_circle</span> Mehrere Endertruhen</li>
+        <li><span class="material-icons">check_circle</span> Cosmetics auswaehlen</li>
+        <li><span class="material-icons">check_circle</span> Zugriff auf alle Features</li>
+      </ul></div>
+      <div class="pc"><div class="pi"><span class="material-icons">account_balance_wallet</span></div><h3>Wirtschaft</h3><p>Verdiene Thaler ueber Auktionshaus, Chestshops und Shop.</p><ul class="fl">
+        <li><span class="material-icons">check_circle</span> Fairer Handel via /trade</li>
+        <li><span class="material-icons">check_circle</span> Chestshop Wirtschaft</li>
+        <li><span class="material-icons">check_circle</span> Auktionshaus</li>
+        <li><span class="material-icons">check_circle</span> Kein Pay2Win</li>
+        <li><span class="material-icons">check_circle</span> Economy Updates</li>
+      </ul></div>
+      <div class="pc"><div class="pi"><span class="material-icons">headset_mic</span></div><h3>Voice Chat</h3><p>Simple Voice Chat Mod fuer Java inklusive Gruppen</p><ul class="fl">
+        <li><span class="material-icons">check_circle</span> Proximity Voice Chat</li>
+        <li><span class="material-icons">check_circle</span> Gruppen System</li>
+        <li><span class="material-icons">check_circle</span> Optional nutzbar</li>
+        <li><span class="material-icons">check_circle</span> Immersives Erlebnis</li>
+        <li><span class="material-icons">check_circle</span> Aktive Moderation</li>
+      </ul></div>
+      <div class="pc"><div class="pi"><span class="material-icons">apps</span></div><h3>Apps &amp; Services</h3><p>Nebenprojekte im Web und App Store. Werbefrei und kostenlos.</p><ul class="fl">
+        <li><span class="material-icons">check_circle</span> Ninja Splash</li>
+        <li><span class="material-icons">check_circle</span> Boocord Music</li>
+        <li><span class="material-icons">check_circle</span> Boocord Boards</li>
+        <li><span class="material-icons">check_circle</span> Boocord Gradients</li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <section id="support"><div class="container">
+    <div class="support"><h2 style="font-family:Kanit,sans-serif;margin-bottom:1rem">Unterstuetze Boocord</h2>
+      <a class="btn btn-primary" href="https://boocord.com/donate/" target="_blank" rel="noopener">Alle Donator Stufen ansehen <span class="material-icons" style="font-size:1.1rem">arrow_forward</span></a>
+    </div>
+    <div class="discord">
+      <div class="discord-l"><span class="material-icons">forum</span><div>
+        <h3>Werde Mitglied unseres Discord Servers</h3>
+        <p>Tritt unserer Community bei, Tickets, Crosschat und Voice</p>
+      </div></div>
+      <a class="btn-w" href="https://discord.gg/9zSBhGWdv3" target="_blank" rel="noopener">Discord beitreten</a>
+    </div>
+  </div></section>
+
+  <footer><div class="container">
+    <div class="fg">
+      <div><div class="logo" style="margin-bottom:.5rem"><div class="logo-mark">B</div><span>Boo<span class="highlight">cord</span></span></div><p>Survival seit 2018 ohne Pay2Win</p></div>
+      <div><h4>Server</h4><a href="#features">Features</a><a href="https://music.boocord.com" target="_blank" rel="noopener">Boocord Music</a><a href="#support">Regeln</a></div>
+      <div><h4>Community</h4><a href="https://discord.gg/9zSBhGWdv3" target="_blank" rel="noopener">Discord Server</a><a href="https://boocord.com/donate/" target="_blank" rel="noopener">Spenden</a><a href="#features">Alle Features</a></div>
+      <div><h4>Rechtliches</h4><a href="https://boocord.com/" target="_blank" rel="noopener">Impressum</a><a href="https://boocord.com/" target="_blank" rel="noopener">Datenschutz</a></div>
+    </div>
+    <div class="fb">
+      <p>2026 Boocord Studios. Alle Rechte vorbehalten.</p>
+      <p class="note">Inoffizielle Layout-Kopie zu Demo-/Uebungszwecken. Nicht mit Boocord Studios verbunden.</p>
+    </div>
+  </div></footer>
+  <script>
+    document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});
+  </script>
+</body>
+</html>
